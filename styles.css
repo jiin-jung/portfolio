@@ -79,6 +79,7 @@ a:hover { color: var(--link); }
 .strengths img { aspect-ratio: 16 / 10; padding: 12px; object-fit: contain; }
 .strengths h3 { margin: 1.1rem 0 .5rem; font-size: 1.22rem; text-wrap: wrap; }
 .strengths p, .timeline p, .project-body { color: var(--muted); }
+.strengths p + p { margin-top: .65rem; }
 
 .timeline, .projects, .education-list, .skills { max-width: 830px; }
 .timeline, .education-list, .chips, .contacts { padding: 0; list-style: none; }
@@ -233,19 +234,28 @@ footer { padding-block: 96px; background: var(--surface); }
 .project > summary:is(:hover, :focus-visible) .project-name { color: var(--link); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: reveal 500ms ease-out backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+  .hero-copy > * { animation: reveal 550ms ease-out backwards; animation-delay: calc(var(--i, 0) * 75ms); }
+  .hero-copy h1 { animation-name: hero-title-in; animation-duration: 850ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
   :is(.hero-copy > *, [data-reveal]):nth-child(2) { --i: 1; }
   :is(.hero-copy > *, [data-reveal]):nth-child(3) { --i: 2; }
   :is(.hero-copy > *, [data-reveal]):nth-child(4) { --i: 3; }
   .hero-copy > :nth-child(5) { --i: 4; }
-  .portrait { animation: portrait-in 500ms ease-out both; }
+  .portrait { animation: portrait-in 950ms cubic-bezier(.16, 1, .3, 1) both; }
   .revealed {
     --rise: 16px;
     animation: reveal 500ms ease-out backwards;
     animation-delay: calc(var(--i, 0) * 70ms);
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(var(--rise, 12px)); } }
-  @keyframes portrait-in { from { opacity: 0; transform: scale(.96); } }
+  @keyframes hero-title-in {
+    from { opacity: 0; transform: translateY(.65em); clip-path: inset(100% 0 0); }
+    to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+  }
+  @keyframes portrait-in {
+    from { opacity: 0; transform: translateY(20px) scale(.84); clip-path: inset(0 0 100% round 16px); }
+    70% { opacity: 1; transform: translateY(-4px) scale(1.025); clip-path: inset(0 round 16px); }
+    to { opacity: 1; transform: none; clip-path: inset(0 round 16px); }
+  }
 
   .strengths article, .contact-card, .badges img { transition: translate 200ms, box-shadow 200ms; }
   .strengths article:hover, .contact-card:hover {

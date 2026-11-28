@@ -58,18 +58,21 @@
       <div class="strengths">
         <article data-reveal>
           <img src="assets/bb_p95.png" alt="Grafana HTTP P95 Latency 그래프" width="782" height="596">
-          <h3>실제 조건에서 다시 잽니다</h3>
-          <p>졸업작품 뽀송이에서 사진을 줄여 얻은 빠른 응답은 실제 조건이 아니라서 버렸습니다. 2.4~14.7MB 원본 사진으로 k6 부하 테스트를 다시 설계해 외부 AI 호출 구간을 병목으로 특정했고, 사진 1,000장을 채점해 정확도 93.0% → 98.5%를 확인했습니다.</p>
+          <h3>사진을 줄이니 빨랐습니다. 그래서 다시 쟀습니다.</h3>
+          <p>뽀송이에서 3MB 사진을 수백 KB로 줄이니 AI 응답이 빨라졌습니다. 사용자가 올리는 사진은 그보다 컸기 때문에, 2.4~14.7MB 원본으로 k6 부하 테스트를 다시 짰습니다. 동시 사용자를 늘리며 응답 시간과 오류율, JVM 메모리, DB 커넥션을 함께 봤더니 외부 AI 호출에서 타임아웃이 먼저 늘었습니다.</p>
+          <p>팀원이 요청량 제한과 비동기 처리를 적용한 뒤에도 분석 완료 시간은 p95 24.92초였습니다. 같은 조건에서 다시 잰 덕분에, 분석 자체의 지연이 여전히 남아 있다는 걸 확인했습니다.</p>
         </article>
         <article data-reveal>
-          <img src="assets/pe_problems.png" alt="Pick Eat 현재 구조 점검표" width="2560" height="975">
-          <h3>근거로 데이터 구조를 고칩니다</h3>
-          <p>Toggle, Me!에서 OR 검색에 빠진 인덱스를 찾아 30만 건 기준 읽은 행을 108,523 → 150, 132ms → 11.6ms로 줄였습니다. Pick Eat에서는 Google 데이터 저장이 약관 위반임을 찾고 27번 실측한 비용으로 구조를 다시 정했습니다.</p>
+          <img src="assets/tm_arch.png" alt="Toggle, Me! 운영 환경 구성도">
+          <h3>인덱스는 하나만 추가했습니다.</h3>
+          <p>Toggle, Me!의 회원 검색은 <code>handle</code>이나 <code>nickname</code>의 앞부분이 일치하면 결과에 포함합니다. 실행계획을 보니 <code>nickname</code>에 인덱스가 없어 두 조건의 인덱스를 합쳐 쓰지 못했습니다. 운영과 같은 스키마에 회원 30만 건을 만들어 인덱스 유무만 바꿔 비교했습니다.</p>
+          <p>추가 후 두 인덱스를 함께 쓰는 실행계획으로 바뀌었고, 읽은 행은 108,523개에서 150개로, 쿼리 시간은 132ms에서 11.6ms로 줄었습니다. 함께 검토한 복합 인덱스는 차이가 거의 없어 추가하지 않았습니다.</p>
         </article>
         <article data-reveal>
-          <img src="assets/desyp.png" alt="Desyp 이벤트 서비스 화면" width="1264" height="800">
-          <h3>운영에서 끝까지 확인합니다</h3>
-          <p>운영 중인 Desyp에서 몇 번을 다시 실행해도 같은 사람에게 두 번 가지 않는 알림 메일을 만들었고, Pick Eat에서는 배포 실패 시 자동 롤백을 운영에서 확인했습니다(약 87초).</p>
+          <img src="assets/pickeat.png" alt="Pick Eat 서비스 화면">
+          <h3>필수 필드 하나로 17분 동안 장애가 났습니다.</h3>
+          <p>Pick Eat에서 필수 필드를 추가하는 배포로 장애가 난 뒤, 새 필드는 먼저 선택으로 배포하고 다음 배포에서 필수로 바꾸는 규칙을 정했습니다.</p>
+          <p>배포가 실패하면 직전 버전으로 자동 롤백되도록 구성했고, 운영 환경에서 이전 버전으로 돌아가는 데 약 87초가 걸리는 걸 확인했습니다.</p>
         </article>
       </div>
     </section>
@@ -93,8 +96,8 @@
           <div>
             <h3>멋쟁이사자처럼 인천대학교 14기</h3>
             <p class="role">부회장 · 백엔드 파트장</p>
-            <p>파트원 4명의 수준에 맞춰 진도를 나누고 학습 자료를 직접 만들었습니다.</p>
-            <details><summary>주요 내용 보기</summary><p>기본 진도는 어려워하는 3명에 맞추고 앞선 1명에게는 심화 자료를 따로 주었습니다. Java 기초부터 서버 배포까지 자료를 만들고 공통 API 응답·예외 처리·Git 규칙을 문서화해 4명 모두 서버 배포를 마쳤습니다.</p></details>
+            <p>파트원 4명의 출발점이 달라 진도를 나눴습니다. Java 기초부터 배포까지 자료를 만들어, 네 명 모두 직접 서버를 배포했습니다.</p>
+            <details><summary>주요 내용 보기</summary><p>기본 진도는 어려워하는 3명에 맞추고 앞선 1명에게는 심화 자료를 따로 주었습니다. 공통 API 응답·예외 처리·Git 규칙도 문서화했습니다.</p></details>
           </div>
         </li>
         <li data-reveal>
@@ -134,7 +137,7 @@
           <summary>
             <span class="project-name">Pick Eat</span>
             <span class="project-period">사이드 프로젝트 · 2026.09 – 진행 중</span>
-            <span class="project-summary">Google 데이터 저장이 약관 위반임을 찾고, 실측 비용으로 구조를 다시 정했습니다.</span>
+            <span class="project-summary">현재 위치에서 조건에 맞는 맛집을 추천하는 웹 서비스입니다. 백엔드를 맡았습니다.</span>
           </summary>
           <div class="project-body">
             <div class="meta">위치 기반 맛집 추천 모바일 웹 · 2026.09 – 진행 중(출시 전) · 기획·디자인 1 / FE 1 / BE 1<br>
@@ -169,7 +172,7 @@
           <summary>
             <span class="project-name">뽀송이</span>
             <span class="project-period">졸업작품 · 2025.09 – 2026.05</span>
-            <span class="project-summary">좋아 보이는 숫자를 버리고, 실제 사진 조건으로 다시 재서 병목을 찾았습니다.</span>
+            <span class="project-summary">옷이나 세탁 라벨 사진을 분석해 세탁 방법을 알려 주는 서비스입니다. API 개발과 모니터링, 성능·정확도 테스트를 맡았습니다.</span>
           </summary>
           <div class="project-body">
             <div class="meta">옷 사진으로 세탁 방법을 알려 주는 AI 서비스 · 졸업작품 · 2025.09 – 2026.05 · BE 2 / FE 1<br>
@@ -199,7 +202,7 @@
           <summary>
             <span class="project-name">Toggle, Me!</span>
             <span class="project-period">잇타 10기 · 2026.09 – 진행 중</span>
-            <span class="project-summary">빠진 인덱스를 찾고, 30만 건 기준 실행계획으로 효과를 확인했습니다.</span>
+            <span class="project-summary">방과 가구에 사진과 메모를 남기는 아카이브 앱입니다. 백엔드 리드로 방·층·가구 도메인과 배포를 맡았습니다.</span>
           </summary>
           <div class="project-body">
             <div class="meta">방과 가구로 나를 표현하는 아카이브 앱 · 2026.09 – 진행 중 · 기획 1 / 디자인 1 / FE 3 / BE 2<br>
@@ -269,7 +272,6 @@
         <article class="hobby" data-reveal>
           <video src="assets/baseball.mp4" poster="assets/baseball_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="야구장에서 찍은 짧은 영상"></video>
           <h3>야구 시청</h3>
-          <p>야구 보는 것을 좋아합니다.</p>
         </article>
       </div>
     </section>
