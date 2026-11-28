@@ -73,20 +73,24 @@ a:hover { color: var(--link); }
 .section > .section-heading { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .label { margin-bottom: .65rem; color: var(--link); font-size: .9rem; font-weight: 750; }
 .section-heading h2 { font-size: 1.875rem; font-weight: 700; }
-.strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
+.strengths article {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
 .strengths img, .strength-result, .cover-img, figure img { border-radius: 12px; background: var(--surface); }
-.strengths article { border-radius: 12px; }
-.strengths img { aspect-ratio: 16 / 10; padding: 12px; object-fit: contain; }
 .strength-result {
   display: grid;
   align-content: center;
   gap: .5rem;
-  aspect-ratio: 16 / 10;
-  padding: 1rem;
+  padding: 1rem 1.25rem;
 }
 .strength-result div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; font-size: .9rem; }
 .strength-result strong { color: var(--link); font-variant-numeric: tabular-nums; }
-.strengths h3 { margin: 1.1rem 0 .5rem; font-size: 1.22rem; text-wrap: wrap; }
+.strengths h3 { margin-bottom: .6rem; font-size: 1.22rem; text-wrap: wrap; }
 .strengths p, .timeline p, .project-body { color: var(--muted); }
 .strengths p + p { margin-top: .65rem; }
 
@@ -180,8 +184,8 @@ footer { padding-block: 96px; background: var(--surface); }
   .hero-stage { gap: 1.5rem; }
   .portrait { grid-row: 1; width: 112px; }
   .timeline summary { display: flex; align-items: center; min-height: 44px; }
-  .strengths, .timeline > li, .pair { grid-template-columns: 1fr; }
-  .strengths { gap: 2rem; }
+  .strengths article, .timeline > li, .pair { grid-template-columns: 1fr; }
+  .strengths article { gap: 1rem; padding-block: 1.5rem; }
 }
 
 @media screen and (max-width: 760px) {
@@ -266,8 +270,8 @@ footer { padding-block: 96px; background: var(--surface); }
     to { opacity: 1; transform: none; clip-path: inset(0 round 16px); }
   }
 
-  .strengths article, .contact-card, .badges img { transition: translate 200ms, box-shadow 200ms; }
-  .strengths article:hover, .contact-card:hover {
+  .contact-card, .badges img { transition: translate 200ms, box-shadow 200ms; }
+  .contact-card:hover {
     translate: 0 -4px;
     box-shadow: 0 4px 14px rgb(0 0 0 / .06);
   }
