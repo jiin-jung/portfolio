@@ -277,4 +277,4 @@ footer { padding-block: 96px; background: var(--surface); }
 @media (max-width: 640px) { .contact-cards { grid-template-columns: 1fr; } }
 
 .section-sub { margin-top: .4rem; color: var(--muted); }
-.giscus { max-width: 760px; margin-top: 1.5rem; }
+#guestbook > .section-heading { margin-bottom: 1.5rem; }
