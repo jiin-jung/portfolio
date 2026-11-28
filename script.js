@@ -11,6 +11,23 @@ if (GISCUS.repoId && GISCUS.categoryId) {
   document.querySelectorAll('#guestbook, a[href="#guestbook"]').forEach(el => { el.hidden = false })
 }
 const header = document.querySelector('.site-header')
+const menuToggle = header.querySelector('.menu-toggle')
+const siteNav = header.querySelector('#site-nav')
+const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false')
+menuToggle.addEventListener('click', () => {
+  menuToggle.setAttribute('aria-expanded', String(menuToggle.getAttribute('aria-expanded') === 'false'))
+})
+header.addEventListener('click', event => {
+  if (!event.target.closest('a')) return
+  if (siteNav.contains(event.target) && menuToggle.offsetWidth) menuToggle.focus({ preventScroll: true })
+  closeMenu()
+})
+header.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true' || !menuToggle.offsetWidth) return
+  closeMenu()
+  menuToggle.focus()
+})
+
 const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 0)
 window.addEventListener('scroll', updateHeader, { passive: true })
 updateHeader()
