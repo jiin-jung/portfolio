@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정지인 | 백엔드 개발자</title>
+  <meta name="description" content="아이디어는 수다로 키우고, 결론은 숫자로 냅니다. 백엔드 개발자 정지인의 프로젝트와 활동을 정리했습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="정지인 | 백엔드 개발자">
+  <meta property="og:description" content="아이디어는 수다로 키우고, 결론은 숫자로 냅니다.">
+  <meta property="og:image" content="assets/photo.jpg">
+  <meta name="theme-color" content="#2F6BF5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">정지인</a>
+      <nav aria-label="주요 섹션">
+        <a href="#skills">핵심 역량</a>
+        <a href="#activities">활동</a>
+        <a href="#awards">수상</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#stack">스킬</a>
+        <a href="#hobby">취미</a>
+        <a href="#guestbook" hidden>방명록</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap hero-stage">
+        <div class="hero-copy">
+          <p class="hero-label">Backend Developer</p>
+          <h1 id="intro">안녕하세요, 백엔드 개발자 <span>정지인</span>입니다.</h1>
+          <p class="hero-slogan">아이디어는 수다로 키우고, 결론은 숫자로 냅니다.</p>
+          <p class="hero-intro">프로젝트 중 좋아 보이는 숫자를 일부러 버린 적이 있습니다. 실제 사용자 조건이 아니었기 때문입니다. 기능이 "된다"에서 멈추지 않고 실제 조건에서 다시 재고, 그 결과를 팀과 나눠 다음 결정을 함께 정합니다.</p>
+          <ul class="contacts">
+            <li><a href="mailto:cki08543@gmail.com">cki08543@gmail.com</a></li>
+            <li><a href="https://github.com/jiin-jung" target="_blank" rel="noopener">github.com/jiin-jung</a></li>
+            <li><a href="https://velog.io/@jung_ji_in02" target="_blank" rel="noopener">velog.io/@jung_ji_in02</a></li>
+          </ul>
+        </div>
+        <img class="portrait" src="assets/photo.jpg" alt="정지인 증명사진">
+      </div>
+    </section>
+
+    <section class="wrap section" id="skills">
+      <header class="section-heading" data-reveal>
+        <p class="label">핵심 역량</p>
+        <h2>실제 조건에서 재고, 근거로 고치고, 운영에서 확인합니다.</h2>
+      </header>
+      <div class="strengths">
+        <article data-reveal>
+          <img src="assets/bb_p95.png" alt="Grafana HTTP P95 Latency 그래프" width="782" height="596">
+          <h3>실제 조건에서 다시 잽니다</h3>
+          <p>졸업작품 뽀송이에서 사진을 줄여 얻은 빠른 응답은 실제 조건이 아니라서 버렸습니다. 2.4~14.7MB 원본 사진으로 k6 부하 테스트를 다시 설계해 외부 AI 호출 구간을 병목으로 특정했고, 사진 1,000장을 채점해 정확도 93.0% → 98.5%를 확인했습니다.</p>
+        </article>
+        <article data-reveal>
+          <img src="assets/pe_problems.png" alt="Pick Eat 현재 구조 점검표" width="2560" height="975">
+          <h3>근거로 데이터 구조를 고칩니다</h3>
+          <p>Toggle, Me!에서 OR 검색에 빠진 인덱스를 찾아 30만 건 기준 읽은 행을 108,523 → 150, 132ms → 11.6ms로 줄였습니다. Pick Eat에서는 Google 데이터 저장이 약관 위반임을 찾고 27번 실측한 비용으로 구조를 다시 정했습니다.</p>
+        </article>
+        <article data-reveal>
+          <img src="assets/desyp.png" alt="Desyp 이벤트 서비스 화면" width="1264" height="800">
+          <h3>운영에서 끝까지 확인합니다</h3>
+          <p>운영 중인 Desyp에서 몇 번을 다시 실행해도 같은 사람에게 두 번 가지 않는 알림 메일을 만들었고, Pick Eat에서는 배포 실패 시 자동 롤백을 운영에서 확인했습니다(약 87초).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="activities">
+      <header class="section-heading" data-reveal>
+        <h2>활동</h2>
+      </header>
+      <ol class="timeline">
+        <li data-reveal>
+          <p class="period">2026.09 – 현재</p>
+          <div>
+            <h3>IT 연합 동아리 잇타 10기</h3>
+            <p class="role">백엔드 리드</p>
+            <p>7인 팀 앱 Toggle, Me!에서 방·층·가구 도메인과 배포·인프라를 맡고 있습니다.</p>
+            <details><summary>주요 내용 보기</summary><p>운영 배포 후 502가 반복되자 로그로 원인을 찾아 복구하고, 이후 실패 시 앱 로그를 함께 출력하도록 배포 워크플로를 고쳤습니다.</p></details>
+          </div>
+        </li>
+        <li data-reveal>
+          <p class="period">2026.02 – 현재</p>
+          <div>
+            <h3>멋쟁이사자처럼 인천대학교 14기</h3>
+            <p class="role">부회장 · 백엔드 파트장</p>
+            <p>파트원 4명의 수준에 맞춰 진도를 나누고 학습 자료를 직접 만들었습니다.</p>
+            <details><summary>주요 내용 보기</summary><p>기본 진도는 어려워하는 3명에 맞추고 앞선 1명에게는 심화 자료를 따로 주었습니다. Java 기초부터 서버 배포까지 자료를 만들고 공통 API 응답·예외 처리·Git 규칙을 문서화해 4명 모두 서버 배포를 마쳤습니다.</p></details>
+          </div>
+        </li>
+        <li data-reveal>
+          <p class="period">2025.03 – 2026.02</p>
+          <div>
+            <h3>멋쟁이사자처럼 인천대학교 13기</h3>
+            <p class="role">Backend Developer</p>
+            <p>6인 해커톤 '잔치'에서 백엔드를 주로 개발했습니다.</p>
+            <details><summary>주요 내용 보기</summary><p>커밋 75개 중 69개를 맡았고, 비관적 락으로 공연 예약 정원 초과를 막았습니다.</p></details>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="awards">
+      <header class="section-heading" data-reveal>
+        <h2>수상</h2>
+      </header>
+      <ol class="timeline">
+        <li data-reveal>
+          <p class="period">2026</p>
+          <div>
+            <h3>학산도서관 서비스 아이디어 공모전</h3>
+            <p class="role">대상 (학산도서관장상, 개인)</p>
+            <p>교환독서 서비스 「가치 읽기」를 제안하고 프로토타입을 배포했습니다. 국립중앙도서관 사서추천도서 Open API, 카카오 도서 검색, 학산도서관 소장 확인을 서버 함수로 연동했습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <header class="section-heading" data-reveal>
+        <h2>프로젝트</h2>
+      </header>
+      <div class="projects">
+        <details class="project" data-reveal>
+          <summary>
+            <span class="project-name">Pick Eat</span>
+            <span class="project-period">사이드 프로젝트 · 2026.09 – 진행 중</span>
+            <span class="project-summary">Google 데이터 저장이 약관 위반임을 찾고, 실측 비용으로 구조를 다시 정했습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">위치 기반 맛집 추천 모바일 웹 · 2026.09 – 진행 중(출시 전) · 기획·디자인 1 / FE 1 / BE 1<br>
+            Java 21, Spring Boot 4.1, JPA, QueryDSL, PostgreSQL, PostGIS, AWS EC2 · github.com/INU-pickeat/pickeat-backend</div>
+            <img class="cover-img" src="assets/pickeat.png" alt="Pick Eat 표지">
+            <p class="lead">"누구와 / 어디서 / 어떤 음식"을 고르면 현재 위치 5km 안에서 최대 5곳을 추천하는 서비스입니다.
+            기획·디자인 1명, 프론트엔드 1명과 함께 만들고 있고, 백엔드는 처음부터 혼자 맡아 커밋 111개를 모두 직접 작성했습니다.</p>
+
+            <h3>Google 데이터를 쌓던 구조가 약관 위반임을 찾고, 실측한 비용으로 구조를 다시 정했습니다</h3>
+            <p>처음 구조는 자체 DB를 먼저 조회하고, 후보가 부족할 때만 Google Places를 불러 그 결과를 DB에 저장하는 방식이었습니다.
+            호출이 줄어 비용과 속도 면에서 유리했지만, 약관을 다시 확인해 보니 Google 데이터는 장소 ID만 영구 저장할 수 있고 좌표도 30일까지만 둘 수 있었습니다.
+            이름, 주소, 평점까지 기한 없이 쌓는 구조 자체가 위반이었고, API 키가 정지될 수 있는 문제였습니다.</p>
+            <p>DB를 없애면 매번 실시간으로 불러야 하므로, 그때 결과와 비용이 어떻게 달라지는지부터 확인했습니다.
+            혜화, 강남, 홍대 반경 1km에서 27번 직접 호출해 보니 장소 유형 묶음만으로 요청하면 홍대 혼밥 결과 20개 중 13개가 라멘일 만큼 쏠렸고,
+            비용은 월 사용자 100명 기준 약 $180, 500명 약 $1,500, 2,000명 약 $6,500으로 추정됐습니다. 카카오·네이버 지도 API와 공공데이터도 저장 범위, 결과 수, 비용을 기준으로 함께 비교했습니다.</p>
+            <p>이 결과를 팀과 나눠 식당 DB를 없애고 매번 실시간으로 조회하되, 검색어를 랜덤으로 섞고 기준을 통과한 후보 20개를 세션에 두고 5개씩 보여 주는 구조로 바꾸기로 결정했습니다.
+            공공데이터는 사용자가 늘어 비용이 부담될 때의 대안으로 남겨 두었습니다. 결정은 문서로 남겼고, 구현은 다음 단계입니다.</p>
+
+            <figure><img src="assets/pe_problems.png" alt="Pick Eat 구조 점검표">
+              <figcaption>팀 공유용으로 정리한 현재 구조 점검표 일부 (2026-11-09)</figcaption></figure>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>홍대에서 추천 5곳이 모두 일식으로 나왔습니다. DB 62곳 중 40곳이 일식이었기 때문이라, 합계가 아니라 카테고리별로 후보가 5개 미만일 때만 보충하고 같은 구역은 6시간 동안 다시 부르지 않게 바꿨습니다.</li>
+              <li>필수 필드를 추가한 배포로 17분 동안 장애가 난 뒤, 새 필드는 선택으로 먼저 배포하고 나중에 필수로 바꾸는 규칙을 정했습니다. 배포가 실패하면 직전 버전으로 돌아가는 자동 롤백도 운영에서 확인했습니다(약 87초).</li>
+              <li>관리자 화면에 경로별 응답 시간과 5xx, Google 호출 수와 예상 비용, 느린 쿼리 TOP 10을 붙여 운영 상태를 한곳에서 보게 했습니다. 테스트는 735개입니다.</li>
+              <li>기획안의 분위기 태그는 근거 데이터가 없어, 기획·디자인 팀원과 확인 가능한 속성만 쓰도록 범위를 조정했습니다.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="project" data-reveal>
+          <summary>
+            <span class="project-name">뽀송이</span>
+            <span class="project-period">졸업작품 · 2025.09 – 2026.05</span>
+            <span class="project-summary">좋아 보이는 숫자를 버리고, 실제 사진 조건으로 다시 재서 병목을 찾았습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">옷 사진으로 세탁 방법을 알려 주는 AI 서비스 · 졸업작품 · 2025.09 – 2026.05 · BE 2 / FE 1<br>
+            Java 21, Spring Boot 3.5, Spring AI, MySQL, Prometheus, Grafana, k6 · bbosongi.com</div>
+            <img class="cover-img contain" src="assets/bbosong.png" alt="뽀송이 표지">
+            <p class="lead">옷이나 세탁 라벨 사진을 AI로 분석해 알맞은 세탁 방법을 알려 주는 서비스입니다.
+            저는 API 개발과 함께 모니터링 환경 구성, 성능·정확도 테스트를 맡았습니다.</p>
+
+            <h3>좋아 보이는 숫자를 버리고, 실제 사진 조건으로 다시 재서 병목을 찾았습니다</h3>
+            <p>AI 분석 응답이 느려 처음에는 이미지 용량을 원인으로 의심했습니다. 약 3MB 사진을 수백 KB로 줄이자 응답이 빨라졌지만,
+            실제 모바일 사진은 수 MB에서 최대 20MB였습니다. 입력 조건을 바꿔 얻은 숫자라 개선으로 쓰면 실제 사용자와 다른 결론을 내리게 된다고 보고 채택하지 않았습니다.</p>
+            <p>대신 2.4~14.7MB 원본 사진으로 k6 테스트를 baseline, load, stress, verify로 나눠 다시 설계했습니다.
+            Prometheus와 Grafana로 응답 시간, 5xx 오류율, JVM 메모리, DB 커넥션을 함께 보면서 동시 사용자를 늘렸더니, 외부 AI 분석을 호출하는 구간에서 실패율과 timeout이 가장 먼저 늘었습니다.</p>
+            <p>이 결과를 팀에 공유했고, 팀원이 limiter와 비동기 처리 구조를 적용했습니다. 같은 조건으로 다시 재 보니 분석 완료 시간은 평균 19.55초, p95 24.92초로 크게 줄지 않았고,
+            이를 남은 과제로 팀에 공유했습니다. 다음 단계는 모델과 추론 설정을 바꿔 가며 같은 k6 조건과 정확도 테스트로 함께 검증하는 것입니다.</p>
+            <figure class="pair"><img src="assets/bb_p95.png" alt="Grafana HTTP P95 Latency"><img src="assets/bb_jvm.png" alt="Grafana JVM Memory Used">
+              <figcaption>k6 부하 중 Grafana 화면. 분석 API(주황)만 p95가 6~8초로 올라가고 다른 API는 0초대에 머물렀으며, 힙 메모리는 오르내리며 회수됐습니다.</figcaption></figure>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>"그냥 ChatGPT에 사진을 올리면 되지 않나"는 질문에 답하려고 세탁 기호 정답 데이터를 만들고 사진 1,000장을 팀원들과 채점했습니다. 역할과 답변 형식을 정한 프롬프트로 기본 GPT 93.0% 대비 98.5%를 확인했습니다.</li>
+              <li>정답 JSON과 세탁 규칙을 비교하는 k6 정확도·안전성 테스트를 만들어, 로컬 검증 77개 중 76개 통과와 치명적 오류 0건을 확인했습니다.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="project" data-reveal>
+          <summary>
+            <span class="project-name">Toggle, Me!</span>
+            <span class="project-period">잇타 10기 · 2026.09 – 진행 중</span>
+            <span class="project-summary">빠진 인덱스를 찾고, 30만 건 기준 실행계획으로 효과를 확인했습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">방과 가구로 나를 표현하는 아카이브 앱 · 2026.09 – 진행 중 · 기획 1 / 디자인 1 / FE 3 / BE 2<br>
+            Java 21, Spring Boot 4.1, Spring Security(JWT), JPA, MySQL 8.4, Flyway, AWS EC2·S3, Docker Compose, Nginx</div>
+            <img class="cover-img" src="assets/toggle.png" alt="Toggle, Me! 표지">
+            <p class="lead">방 안의 가구별로 사진과 메모를 남기고, 항목마다 공개 여부를 정하는 개인 아카이브 앱입니다.
+            7인 팀에서 백엔드 리드로 방·층·가구 도메인과 온보딩 API, 배포와 인프라를 맡고 있습니다.</p>
+
+            <h3>OR 조건 회원 검색에서 빠진 인덱스를 찾고, 30만 건 기준 실행계획으로 효과를 확인했습니다</h3>
+            <p>회원 검색은 handle 또는 nickname의 앞부분으로 찾는데, nickname에는 인덱스가 없었습니다.
+            MySQL은 OR로 묶인 두 컬럼 중 하나라도 인덱스가 없으면 두 인덱스를 합쳐 쓰지 못하고 전체를 훑습니다. 그래서 nickname 앞부분 검색용 인덱스를 추가했습니다.</p>
+            <p>효과를 감으로 말하지 않으려고, 운영과 같은 Flyway 스키마에 회원 30만, 방 30만, 기록 100만 건을 만들고 운영 쿼리와 같은 SQL로 인덱스 유무만 바꿔 실행계획을 비교했습니다.
+            인덱스가 없을 때는 108,523행을 읽고 132ms가 걸렸고, 추가한 뒤에는 두 인덱스를 합치는 실행계획으로 바뀌어 150행, 11.6ms가 됐습니다.
+            함께 검토한 복합 인덱스는 기존 인덱스와 차이가 거의 없어 추가하지 않았습니다. 수치는 생성 데이터 기준입니다.</p>
+
+            <figure><img src="assets/tm_arch.png" alt="Toggle, Me! 운영 환경 구성도">
+              <figcaption>직접 구성한 운영 환경. EC2 한 대에 Nginx, Spring Boot, MySQL을 두고 GitHub Actions로 배포합니다.</figcaption></figure>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>운영 배포 후 헬스체크가 502로 계속 실패했습니다. 컨테이너가 22번 재시작했지만 메모리 부족 종료는 아니어서 로그를 봤고, .env에 템플릿 값이 그대로 남아 설정 바인딩이 실패한 것을 찾아 복구했습니다. 이후 헬스체크가 실패하면 앱 로그를 함께 출력하도록 배포 워크플로를 고쳤습니다.</li>
+              <li>가구마다 다른 것은 데이터 모양이 아니라 규칙이라고 보고, 기록은 공통 테이블에 두고 규칙만 가구별로 나눴습니다. 새 가구가 늘어도 테이블과 API를 바꿀 필요가 없습니다.</li>
+              <li>온보딩 요청이 동시에 들어와 중복 생성되지 않도록 회원 행을 잠가 같은 회원의 요청을 하나씩 처리했습니다.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="project" data-reveal>
+          <summary>
+            <span class="project-name">Desyp</span>
+            <span class="project-period">운영 중 · 2026.09 –</span>
+            <span class="project-summary">몇 번을 다시 실행해도 같은 사람에게 두 번 가지 않는 알림 메일을 만들었습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">사전 등록·추천 경품 이벤트 · 2026.09 – 운영 중 · DevOps 2 / 풀스택 1 · desyp.site<br>
+            Java 21, Spring Boot 4, Spring Security OAuth2, Spring Session JDBC, JPA, PostgreSQL, AWS EC2·SES, Nginx, React 19</div>
+            <img class="cover-img" src="assets/desyp.png" alt="Desyp 표지">
+            <p class="lead">네이버 로그인으로 사전 등록하고, 추천 점수에 따라 경품을 받는 이벤트 서비스입니다.
+            PM을 맡아 일정과 범위를 정리하면서, 사전 등록과 메인 이벤트의 백엔드·프론트 구현과 서버 운영을 맡고 있습니다.</p>
+
+            <h3>몇 번을 다시 실행해도 같은 사람에게 두 번 가지 않는 알림 메일을 만들었습니다</h3>
+            <p>사전 등록자에게 이벤트 알림 메일을 보내야 했는데, 처음 검토한 Gmail API는 발송 한도가 낮았습니다.
+            더 큰 문제는 발송 도중 실패하거나 관리자가 한 번 더 실행하면 이미 받은 사람에게 같은 메일이 다시 갈 수 있다는 점이었습니다. 실제 사용자에게 나가는 메일이라 한 번 잘못 보내면 되돌릴 수 없었습니다.</p>
+            <p>발송은 AWS SES로 옮기고, 인스턴스에 IAM 역할을 연결해 서버에 액세스 키를 두지 않았습니다.
+            그리고 발송에 성공한 사람에게만 발송 시각을 기록하고, 대상은 수신 동의자 중 기록이 없는 사람으로만 뽑았습니다. 실패한 사람은 기록하지 않으니 다시 실행하면 그 사람에게만 다시 갑니다.
+            덕분에 중간에 실패해도 그대로 다시 실행하면 되고, 누구에게 보냈는지 손으로 대조할 필요가 없어졌습니다.</p>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>main에 올리면 빌드와 테스트를 거쳐 배포되고, 기동 확인에 실패하면 직전 버전으로 되돌릴 수 있게 구성했습니다. PR마다 빌드, 테스트, Checkstyle, SpotBugs를 필수 검사로 걸었습니다.</li>
+              <li>추천 코드로 이메일을 쓰면 개인정보가 드러나서 무작위 8자리 코드로 바꾸고, 헷갈리는 문자(0, O, 1, I, L)는 뺐습니다.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section" id="education">
+      <header class="section-heading" data-reveal>
+        <h2>학력 · 자격</h2>
+      </header>
+      <ul class="education-list">
+        <li>인천대학교 정보통신공학과, 컴퓨터공학 부전공</li>
+        <li>정보처리기사 · 2026.09</li>
+        <li>SQLD · 2025.04</li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="stack">
+      <header class="section-heading" data-reveal>
+        <h2>스킬</h2>
+      </header>
+      <div class="skills" aria-label="스킬">
+        <div class="skill-row" data-reveal><span class="skill-cat">Backend</span><div class="badges"><img src="https://img.shields.io/badge/Java%2021-ED8B00?style=flat-square&amp;logo=openjdk&amp;logoColor=white" alt="Java 21" height="26"><img src="https://img.shields.io/badge/Spring%20Boot%203.5%20%2F%204.1-6DB33F?style=flat-square&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot 3.5 / 4.1" height="26"><img src="https://img.shields.io/badge/Spring%20Security-6DB33F?style=flat-square&amp;logo=springsecurity&amp;logoColor=white" alt="Spring Security" height="26"><img src="https://img.shields.io/badge/JPA-59666C?style=flat-square&amp;logo=hibernate&amp;logoColor=white" alt="JPA" height="26"><img src="https://img.shields.io/badge/QueryDSL-0769AD?style=flat-square" alt="QueryDSL" height="26"><img src="https://img.shields.io/badge/Spring%20AI-6DB33F?style=flat-square&amp;logo=spring&amp;logoColor=white" alt="Spring AI" height="26"></div></div>
+        <div class="skill-row" data-reveal><span class="skill-cat">Database</span><div class="badges"><img src="https://img.shields.io/badge/MySQL%208.4-4479A1?style=flat-square&amp;logo=mysql&amp;logoColor=white" alt="MySQL 8.4" height="26"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" height="26"><img src="https://img.shields.io/badge/PostGIS-336791?style=flat-square" alt="PostGIS" height="26"><img src="https://img.shields.io/badge/Flyway-CC0200?style=flat-square&amp;logo=flyway&amp;logoColor=white" alt="Flyway" height="26"></div></div>
+        <div class="skill-row" data-reveal><span class="skill-cat">Infra</span><div class="badges"><img src="https://img.shields.io/badge/AWS%20EC2%20%C2%B7%20S3%20%C2%B7%20SES-FF9900?style=flat-square&amp;logo=amazonec2&amp;logoColor=white" alt="AWS EC2 · S3 · SES" height="26"><img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker Compose" height="26"><img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&amp;logo=nginx&amp;logoColor=white" alt="Nginx" height="26"><img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" height="26"></div></div>
+        <div class="skill-row" data-reveal><span class="skill-cat">Monitoring · Test</span><div class="badges"><img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&amp;logo=prometheus&amp;logoColor=white" alt="Prometheus" height="26"><img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&amp;logo=grafana&amp;logoColor=white" alt="Grafana" height="26"><img src="https://img.shields.io/badge/k6-7D64FF?style=flat-square&amp;logo=k6&amp;logoColor=white" alt="k6" height="26"><img src="https://img.shields.io/badge/JUnit-25A162?style=flat-square&amp;logo=junit5&amp;logoColor=white" alt="JUnit" height="26"></div></div>
+      </div>
+    </section>
+    <section class="wrap section" id="hobby">
+      <header class="section-heading" data-reveal>
+        <h2>취미</h2>
+      </header>
+      <div class="hobbies">
+        <article class="hobby" data-reveal>
+          <img src="assets/hobby1.jpg" alt="풋살 경기 중 팀원들과 태블릿 작전판을 보는 모습" loading="lazy">
+          <h3>풋살</h3>
+          <p>축구를 좋아해서 정기적으로 풋살을 하고 있습니다.</p>
+        </article>
+        <article class="hobby" data-reveal>
+          <video src="assets/run.mp4" poster="assets/run_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="밤에 러닝하며 찍은 짧은 영상"></video>
+          <h3>러닝</h3>
+          <p>뛰고 나면 잡생각이 사라지고 스트레스가 풀립니다.</p>
+        </article>
+        <article class="hobby" data-reveal>
+          <video src="assets/baseball.mp4" poster="assets/baseball_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="야구장에서 찍은 짧은 영상"></video>
+          <h3>야구 시청</h3>
+          <p>야구 보는 것을 좋아합니다.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section" id="guestbook" hidden>
+      <header class="section-heading" data-reveal>
+        <h2>방명록</h2>
+        <p class="section-sub">GitHub 계정으로 한마디 남겨 주세요.</p>
+      </header>
+      <div class="giscus"></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap section-heading">
+      <h2>연락처</h2>
+      <div class="contact-cards">
+        <div class="contact-stack">
+        <a data-reveal class="contact-card mail-card" href="mailto:cki08543@gmail.com">
+          <span class="cc-label">Email</span>
+          <strong>cki08543@gmail.com</strong>
+          <span class="cc-desc">채용·협업 관련 연락은 메일로 주세요.</span>
+          <span class="cc-go">메일 보내기 →</span>
+        </a>
+        <a data-reveal class="contact-card mail-card" href="https://github.com/jiin-jung" target="_blank" rel="noopener">
+          <span class="cc-label">GitHub</span>
+          <strong>github.com/jiin-jung</strong>
+          <span class="cc-desc">지난 1년 커밋 582회 · PR 278회</span>
+          <span class="cc-go">저장소 보기 →</span>
+        </a>
+        </div>
+        <a data-reveal class="contact-card img-card" href="https://velog.io/@jung_ji_in02" target="_blank" rel="noopener">
+        <img src="https://velo-card.profilecard.workers.dev/api?name=jung_ji_in02&amp;theme=github&amp;count=3&amp;scale=1.25&amp;border_radius=15&amp;tags=%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%2C%EB%A9%8B%EC%9F%81%EC%9D%B4%EC%82%AC%EC%9E%90%2CSpringboot&amp;hide_bio=true" alt="jung_ji_in02 velog 최근 글" loading="lazy">
+      </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
