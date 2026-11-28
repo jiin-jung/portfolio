@@ -74,10 +74,6 @@ a:hover { color: var(--link); }
 .label { margin-bottom: .65rem; color: var(--link); font-size: .9rem; font-weight: 750; }
 .section-heading h2 { font-size: 1.875rem; font-weight: 700; }
 .strengths article {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
   padding-block: 2rem;
   border-top: 1px solid var(--line);
 }
@@ -90,11 +86,12 @@ a:hover { color: var(--link); }
 }
 .strength-result div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; font-size: .9rem; }
 .strength-result strong { color: var(--link); font-variant-numeric: tabular-nums; }
-.strengths h3 { margin-bottom: .6rem; font-size: 1.22rem; text-wrap: wrap; }
+.strengths article > :is(img, figure) { max-width: 30rem; margin-block: .85rem 1rem; }
+.strengths h3 { font-size: 1.22rem; text-wrap: wrap; }
 .strengths p, .timeline p, .project-body { color: var(--muted); }
 .strengths p + p { margin-top: .65rem; }
 
-.timeline, .projects, .education-list, .skills { max-width: 830px; }
+.strengths, .timeline, .projects, .education-list, .skills { max-width: 830px; }
 .timeline, .education-list, .chips, .contacts { padding: 0; list-style: none; }
 .timeline { margin-block: 0; }
 .timeline > li {
@@ -184,8 +181,8 @@ footer { padding-block: 96px; background: var(--surface); }
   .hero-stage { gap: 1.5rem; }
   .portrait { grid-row: 1; width: 112px; }
   .timeline summary { display: flex; align-items: center; min-height: 44px; }
-  .strengths article, .timeline > li, .pair { grid-template-columns: 1fr; }
-  .strengths article { gap: 1rem; padding-block: 1.5rem; }
+  .timeline > li, .pair { grid-template-columns: 1fr; }
+  .strengths article { padding-block: 1.5rem; }
 }
 
 @media screen and (max-width: 760px) {
