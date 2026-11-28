@@ -73,27 +73,16 @@ a:hover { color: var(--link); }
 .section > .section-heading { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .label { margin-bottom: .65rem; color: var(--link); font-size: .9rem; font-weight: 750; }
 .section-heading h2 { font-size: 1.875rem; font-weight: 700; }
-.strengths article {
-  padding-block: 2rem;
-  border-top: 1px solid var(--line);
-}
-.strengths img, .strength-result, .cover-img, figure img { border-radius: 12px; background: var(--surface); }
-.strength-result {
-  display: grid;
-  align-content: center;
-  gap: .5rem;
-  max-width: 30rem;
-  padding: 1rem 1.25rem;
-}
-.strength-result div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; font-size: .9rem; }
-.strength-result strong { color: var(--link); font-variant-numeric: tabular-nums; }
-.strengths article > :is(img, p) { max-width: 640px; }
-.strengths article > :is(img, figure) { margin-block: .85rem 1rem; }
+.strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.strengths article { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.cover-img, figure img { border-radius: 12px; background: var(--surface); }
 .strengths h3 { font-size: 1.22rem; text-wrap: wrap; }
 .strengths p, .timeline p, .project-body { color: var(--muted); }
 .strengths p + p { margin-top: .65rem; }
+.strength-result { margin-block: .55rem .85rem; font-size: .9rem; }
+.strength-result strong { color: var(--link); font-variant-numeric: tabular-nums; }
 
-.strengths, .timeline, .projects, .education-list, .skills { max-width: 830px; }
+.timeline, .projects, .education-list, .skills { max-width: 830px; }
 .timeline, .education-list, .chips, .contacts { padding: 0; list-style: none; }
 .timeline { margin-block: 0; }
 .timeline > li {
@@ -172,6 +161,7 @@ footer { padding-block: 96px; background: var(--surface); }
 .contacts a { color: var(--link); }
 
 @media (max-width: 900px) {
+  .strengths { grid-template-columns: 1fr; gap: 1.5rem; max-width: 640px; }
   .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -184,7 +174,6 @@ footer { padding-block: 96px; background: var(--surface); }
   .portrait { grid-row: 1; width: 112px; }
   .timeline summary { display: flex; align-items: center; min-height: 44px; }
   .timeline > li, .pair { grid-template-columns: 1fr; }
-  .strengths article { padding-block: 1.5rem; }
 }
 
 @media screen and (max-width: 760px) {
