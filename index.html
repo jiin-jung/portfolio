@@ -58,7 +58,7 @@
       <div class="strengths">
         <article data-reveal>
           <h3>사진을 줄이니 빨랐습니다. 그래서 다시 쟀습니다.</h3>
-          <p class="strength-result"><strong>p95 24.92초</strong> · 원본 사진 분석 완료 시간</p>
+          <p class="strength-result"><strong>p95 24.92초</strong> · 비동기 처리 적용 후에도 남은 분석 지연</p>
           <p>뽀송이에서 사진을 줄이니 빨라졌지만, 실제 업로드 조건과 달랐습니다. 2.4~14.7MB 원본으로 k6 부하 테스트를 다시 짜고 응답 시간, 오류율, JVM 메모리, DB 커넥션을 함께 봤습니다. 부하가 커지자 외부 AI 호출에서 타임아웃이 먼저 늘었습니다.</p>
           <p>팀원이 요청량 제한과 비동기 처리를 적용한 뒤 같은 조건에서 다시 쟀습니다. 분석 자체의 지연은 여전히 남았습니다.</p>
         </article>
