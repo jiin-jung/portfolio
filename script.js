@@ -1,5 +1,5 @@
 // giscus 방명록: GitHub 저장소를 만들고 https://giscus.app 에서 값을 받아 채우면 섹션이 켜진다.
-const GISCUS = { repo: 'jiin-jung/portfolio', repoId: '', category: 'Guestbook', categoryId: '' }
+const GISCUS = { repo: 'jiin-jung/portfolio', repoId: 'R_kgDOV_NjKg', category: 'Announcements', categoryId: 'DIC_kwDOV_NjKs4DMK7v' }
 if (GISCUS.repoId && GISCUS.categoryId) {
   const s = document.createElement('script')
   Object.entries({ src: 'https://giscus.app/client.js', 'data-repo': GISCUS.repo, 'data-repo-id': GISCUS.repoId,
