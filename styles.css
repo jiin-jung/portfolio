@@ -74,9 +74,18 @@ a:hover { color: var(--link); }
 .label { margin-bottom: .65rem; color: var(--link); font-size: .9rem; font-weight: 750; }
 .section-heading h2 { font-size: 1.875rem; font-weight: 700; }
 .strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
-.strengths img, .cover-img, figure img { border-radius: 12px; background: var(--surface); }
+.strengths img, .strength-result, .cover-img, figure img { border-radius: 12px; background: var(--surface); }
 .strengths article { border-radius: 12px; }
 .strengths img { aspect-ratio: 16 / 10; padding: 12px; object-fit: contain; }
+.strength-result {
+  display: grid;
+  align-content: center;
+  gap: .5rem;
+  aspect-ratio: 16 / 10;
+  padding: 1rem;
+}
+.strength-result div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; font-size: .9rem; }
+.strength-result strong { color: var(--link); font-variant-numeric: tabular-nums; }
 .strengths h3 { margin: 1.1rem 0 .5rem; font-size: 1.22rem; text-wrap: wrap; }
 .strengths p, .timeline p, .project-body { color: var(--muted); }
 .strengths p + p { margin-top: .65rem; }
