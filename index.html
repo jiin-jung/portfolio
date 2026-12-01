@@ -141,6 +141,38 @@
       <div class="projects">
         <details class="project" data-reveal>
           <summary>
+            <span class="project-name">Toggle, Me!</span>
+            <span class="project-period">잇타 10기 · 2026.09 – 진행 중</span>
+            <span class="project-summary">방과 가구에 사진과 메모를 남기는 아카이브 앱입니다. 백엔드 리드로 방·층·가구 도메인과 배포를 맡았습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">방과 가구로 나를 표현하는 아카이브 앱 · 2026.09 – 진행 중 · 기획 1 / 디자인 1 / FE 3 / BE 2<br>
+            Java 21, Spring Boot 4.1, Spring Security(JWT), JPA, MySQL 8.4, Flyway, AWS EC2·S3, Docker Compose, Nginx</div>
+            <img class="cover-img" src="assets/toggle.png" alt="Toggle, Me! 표지">
+            <p class="lead">방 안의 가구별로 사진과 메모를 남기고, 항목마다 공개 여부를 정하는 개인 아카이브 앱입니다.
+            7인 팀에서 백엔드 리드로 방·층·가구 도메인과 온보딩 API, 배포와 인프라를 맡고 있습니다.</p>
+
+            <h3>OR 조건 회원 검색에서 빠진 인덱스를 찾고, 30만 건 기준 실행계획으로 효과를 확인했습니다</h3>
+            <p>회원 검색은 handle 또는 nickname의 앞부분으로 찾는데, nickname에는 인덱스가 없었습니다.
+            MySQL은 OR로 묶인 두 컬럼 중 하나라도 인덱스가 없으면 두 인덱스를 합쳐 쓰지 못하고 전체를 훑습니다. 그래서 nickname 앞부분 검색용 인덱스를 추가했습니다.</p>
+            <p>효과를 감으로 말하지 않으려고, 운영과 같은 Flyway 스키마에 회원 30만, 방 30만, 기록 100만 건을 만들고 운영 쿼리와 같은 SQL로 인덱스 유무만 바꿔 실행계획을 비교했습니다.
+            인덱스가 없을 때는 108,523행을 읽고 132ms가 걸렸고, 추가한 뒤에는 두 인덱스를 합치는 실행계획으로 바뀌어 150행, 11.6ms가 됐습니다.
+            함께 검토한 복합 인덱스는 기존 인덱스와 차이가 거의 없어 추가하지 않았습니다. 수치는 생성 데이터 기준입니다.</p>
+
+            <figure><img src="assets/tm_arch.png" alt="Toggle, Me! 운영 환경 구성도">
+              <figcaption>직접 구성한 운영 환경. EC2 한 대에 Nginx, Spring Boot, MySQL을 두고 GitHub Actions로 배포합니다.</figcaption></figure>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>운영 배포 후 헬스체크가 502로 계속 실패했습니다. 컨테이너가 22번 재시작했지만 메모리 부족 종료는 아니어서 로그를 봤고, .env에 템플릿 값이 그대로 남아 설정 바인딩이 실패한 것을 찾아 복구했습니다. 이후 헬스체크가 실패하면 앱 로그를 함께 출력하도록 배포 워크플로를 고쳤습니다.</li>
+              <li>가구마다 다른 것은 데이터 모양이 아니라 규칙이라고 보고, 기록은 공통 테이블에 두고 규칙만 가구별로 나눴습니다. 새 가구가 늘어도 테이블과 API를 바꿀 필요가 없습니다.</li>
+              <li>온보딩 요청이 동시에 들어와 중복 생성되지 않도록 회원 행을 잠가 같은 회원의 요청을 하나씩 처리했습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="project" data-reveal>
+          <summary>
             <span class="project-name">desyp</span>
             <span class="project-period">이벤트 서비스 · 2026.09 – 2026.11</span>
             <span class="project-summary">네이버 로그인 사전 등록과 추천 경품 이벤트입니다. 3인 팀의 PM으로 사전 등록 백엔드와 화면을 맡았습니다.</span>
@@ -202,6 +234,7 @@
             </ul>
           </div>
         </details>
+
         <details class="project" data-reveal>
           <summary>
             <span class="project-name">뽀송이</span>
@@ -229,37 +262,6 @@
             <ul>
               <li>"그냥 ChatGPT에 사진을 올리면 되지 않나"는 질문에 답하려고 세탁 기호 정답 데이터를 만들고 사진 1,000장을 팀원들과 채점했습니다. 역할과 답변 형식을 정한 프롬프트로 기본 GPT 93.0% 대비 98.5%를 확인했습니다.</li>
               <li>정답 JSON과 세탁 규칙을 비교하는 k6 정확도·안전성 테스트를 만들어, 로컬 검증 77개 중 76개 통과와 치명적 오류 0건을 확인했습니다.</li>
-            </ul>
-          </div>
-        </details>
-        <details class="project" data-reveal>
-          <summary>
-            <span class="project-name">Toggle, Me!</span>
-            <span class="project-period">잇타 10기 · 2026.09 – 진행 중</span>
-            <span class="project-summary">방과 가구에 사진과 메모를 남기는 아카이브 앱입니다. 백엔드 리드로 방·층·가구 도메인과 배포를 맡았습니다.</span>
-          </summary>
-          <div class="project-body">
-            <div class="meta">방과 가구로 나를 표현하는 아카이브 앱 · 2026.09 – 진행 중 · 기획 1 / 디자인 1 / FE 3 / BE 2<br>
-            Java 21, Spring Boot 4.1, Spring Security(JWT), JPA, MySQL 8.4, Flyway, AWS EC2·S3, Docker Compose, Nginx</div>
-            <img class="cover-img" src="assets/toggle.png" alt="Toggle, Me! 표지">
-            <p class="lead">방 안의 가구별로 사진과 메모를 남기고, 항목마다 공개 여부를 정하는 개인 아카이브 앱입니다.
-            7인 팀에서 백엔드 리드로 방·층·가구 도메인과 온보딩 API, 배포와 인프라를 맡고 있습니다.</p>
-
-            <h3>OR 조건 회원 검색에서 빠진 인덱스를 찾고, 30만 건 기준 실행계획으로 효과를 확인했습니다</h3>
-            <p>회원 검색은 handle 또는 nickname의 앞부분으로 찾는데, nickname에는 인덱스가 없었습니다.
-            MySQL은 OR로 묶인 두 컬럼 중 하나라도 인덱스가 없으면 두 인덱스를 합쳐 쓰지 못하고 전체를 훑습니다. 그래서 nickname 앞부분 검색용 인덱스를 추가했습니다.</p>
-            <p>효과를 감으로 말하지 않으려고, 운영과 같은 Flyway 스키마에 회원 30만, 방 30만, 기록 100만 건을 만들고 운영 쿼리와 같은 SQL로 인덱스 유무만 바꿔 실행계획을 비교했습니다.
-            인덱스가 없을 때는 108,523행을 읽고 132ms가 걸렸고, 추가한 뒤에는 두 인덱스를 합치는 실행계획으로 바뀌어 150행, 11.6ms가 됐습니다.
-            함께 검토한 복합 인덱스는 기존 인덱스와 차이가 거의 없어 추가하지 않았습니다. 수치는 생성 데이터 기준입니다.</p>
-
-            <figure><img src="assets/tm_arch.png" alt="Toggle, Me! 운영 환경 구성도">
-              <figcaption>직접 구성한 운영 환경. EC2 한 대에 Nginx, Spring Boot, MySQL을 두고 GitHub Actions로 배포합니다.</figcaption></figure>
-
-            <h3>그 밖에 한 일</h3>
-            <ul>
-              <li>운영 배포 후 헬스체크가 502로 계속 실패했습니다. 컨테이너가 22번 재시작했지만 메모리 부족 종료는 아니어서 로그를 봤고, .env에 템플릿 값이 그대로 남아 설정 바인딩이 실패한 것을 찾아 복구했습니다. 이후 헬스체크가 실패하면 앱 로그를 함께 출력하도록 배포 워크플로를 고쳤습니다.</li>
-              <li>가구마다 다른 것은 데이터 모양이 아니라 규칙이라고 보고, 기록은 공통 테이블에 두고 규칙만 가구별로 나눴습니다. 새 가구가 늘어도 테이블과 API를 바꿀 필요가 없습니다.</li>
-              <li>온보딩 요청이 동시에 들어와 중복 생성되지 않도록 회원 행을 잠가 같은 회원의 요청을 하나씩 처리했습니다.</li>
             </ul>
           </div>
         </details>
