@@ -141,6 +141,34 @@
       <div class="projects">
         <details class="project" data-reveal>
           <summary>
+            <span class="project-name">desyp</span>
+            <span class="project-period">이벤트 서비스 · 2026.09 – 2026.11</span>
+            <span class="project-summary">네이버 로그인 사전 등록과 추천 경품 이벤트입니다. 3인 팀의 PM으로 사전 등록 백엔드와 화면을 맡았습니다.</span>
+          </summary>
+          <div class="project-body">
+            <div class="meta">사전 등록·추천 경품 이벤트 · 2026.09 – 2026.11 · PM·풀스택 1 / DevOps 2<br>
+            Java 21, Spring Boot 4, Spring Security OAuth2, PostgreSQL, AWS EC2·SES, Nginx, React 19, TypeScript</div>
+            <img class="cover-img" src="assets/desyp.png" alt="desyp 이벤트 사전 등록 화면">
+            <p class="lead">대규모 시스템 설계 책을 읽다가 "우리가 설계한 서버가 실제 트래픽을 견딜 수 있을까?"가 궁금해져 기획한 이벤트입니다.
+            3인 팀의 PM으로 사전 등록 아이디어를 내고 사전 등록 백엔드와 화면 로직을 맡았으며, 인스타그램과 카카오톡 채널을 만들어 직접 홍보했습니다. 응모 서버와 인프라는 팀원들이 맡았습니다.</p>
+
+            <h3>이벤트 당일 아침, 실제 화면에서 "응모 마감"을 먼저 발견했습니다</h3>
+            <p>배포가 끝났다고 넘기지 않고 이벤트 당일 아침 실제 사이트에서 응모 화면을 확인했더니 "응모 마감"이 떠 있었습니다.
+            리허설 때 넣은 시각이 응모 서버 설정에 그대로 남아 있었기 때문입니다. 시작 약 3시간 반 전에 팀원에게 수정을 요청했고, 시작 전에 정상 화면을 확인했습니다.</p>
+            <p>10분 동안 진행한 본 이벤트의 고유 참여자는 48명, 요청은 많을 때 초당 25건이었고, 팀 대시보드에서 5xx 응답은 0%였습니다.
+            큰 규모는 아니었지만, 서버 개발은 배포로 끝나지 않고 실제 사용자가 들어오는 순간까지 확인하는 일이라는 것을 배웠습니다.</p>
+
+            <h3>그 밖에 한 일</h3>
+            <ul>
+              <li>여러 네이버 계정으로 중복 참여할 수 있어, 정규화한 휴대전화번호로 1인 1등록을 막고 번호는 어떤 응답에도 내보내지 않았습니다.</li>
+              <li>Gmail API 발송 한도 문제로 AWS SES로 옮기고, 발송 요청이 성공한 경우에만 기록해 다시 실행해도 이미 받은 사람은 건너뛰도록 했습니다.</li>
+              <li>GitHub Actions로 빌드·테스트 후 자동 배포하고, 기동 확인이 실패하면 직전 버전으로 바로 되돌릴 수 있게 구성했습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="project" data-reveal>
+          <summary>
             <span class="project-name">Pick Eat</span>
             <span class="project-period">사이드 프로젝트 · 2026.09 – 진행 중</span>
             <span class="project-summary">현재 위치에서 조건에 맞는 맛집을 추천하는 웹 서비스입니다. 백엔드를 맡았습니다.</span>
