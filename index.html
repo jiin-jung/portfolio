@@ -287,8 +287,8 @@
             <img class="cover-img" style="aspect-ratio:auto;max-height:none" src="assets/bbosong_hero.png" alt="뽀송이 표지: 사진 한 장으로 세탁 걱정 끝, 앱 홈 화면과 분석 결과 화면">
             <p class="lead">옷이나 세탁 라벨 사진을 AI로 분석해 알맞은 세탁 방법을 알려 주는 서비스입니다.
             저는 API 개발과 함께 모니터링 환경 구성, 성능·정확도 테스트를 맡았습니다.</p>
-            <figure><img src="assets/bbosong_flow.jpg" alt="뽀송이 서비스 흐름: 옷 사진 입력, AI 분석, 세탁 방법 제공, 주의사항 제공" loading="lazy">
-              <figcaption>서비스 흐름. 옷 사진을 올리면 AI가 분석해 세탁 방법과 주의사항을 알려 줍니다.</figcaption></figure>
+            <figure><img src="assets/bbosong_arch.png" alt="뽀송이 구조도: 모바일 앱, Spring Boot 서버, MySQL, OpenAI·Kakao Map·날씨 API, 로컬 Docker의 k6·Prometheus·Grafana" loading="lazy">
+              <figcaption>서비스 구조. 서버가 OpenAI로 사진을 분석하고, 성능 테스트와 모니터링은 로컬 Docker 환경에서 진행했습니다.</figcaption></figure>
 
             <h3>좋아 보이는 숫자를 버리고, 실제 사진 조건으로 다시 재서 병목을 찾았습니다</h3>
             <p>AI 분석 응답이 느려 처음에는 이미지 용량을 원인으로 의심했습니다. 약 3MB 사진을 수백 KB로 줄이자 응답이 빨라졌지만,
