@@ -284,9 +284,11 @@
           <div class="project-body">
             <div class="meta">옷 사진으로 세탁 방법을 알려 주는 AI 서비스 · 졸업작품 · 2025.09 – 2026.05 · BE 2 / FE 1<br>
             Java 21, Spring Boot 3.5, Spring AI, MySQL, Prometheus, Grafana, k6 · bbosongi.com</div>
-            <img class="cover-img" style="max-height:none" src="assets/bbosong_flow.jpg" alt="뽀송이 서비스 흐름: 옷 사진 입력, AI 분석, 세탁 방법 제공, 주의사항 제공">
+            <img class="cover-img" style="aspect-ratio:auto;max-height:none" src="assets/bbosong_hero.png" alt="뽀송이 표지: 사진 한 장으로 세탁 걱정 끝, 앱 홈 화면과 분석 결과 화면">
             <p class="lead">옷이나 세탁 라벨 사진을 AI로 분석해 알맞은 세탁 방법을 알려 주는 서비스입니다.
             저는 API 개발과 함께 모니터링 환경 구성, 성능·정확도 테스트를 맡았습니다.</p>
+            <figure><img src="assets/bbosong_arch.png" alt="뽀송이 구조도: 모바일 앱, Spring Boot 서버, MySQL, OpenAI·Kakao Map·날씨 API, 로컬 Docker의 k6·Prometheus·Grafana" loading="lazy">
+              <figcaption>서비스 구조. 서버가 OpenAI로 사진을 분석하고, 성능 테스트와 모니터링은 로컬 Docker 환경에서 진행했습니다.</figcaption></figure>
 
             <h3>좋아 보이는 숫자를 버리고, 실제 사진 조건으로 다시 재서 병목을 찾았습니다</h3>
             <p>AI 분석 응답이 느려 처음에는 이미지 용량을 원인으로 의심했습니다. 약 3MB 사진을 수백 KB로 줄이자 응답이 빨라졌지만,
@@ -338,17 +340,17 @@
         <article class="hobby" data-reveal>
           <img src="assets/hobby1.jpg" alt="풋살 경기 중 팀원들과 태블릿 작전판을 보는 모습" loading="lazy">
           <h3>풋살</h3>
-          <p>축구를 좋아해서 정기적으로 풋살을 하고 있습니다.</p>
+          <p>저는 축구를 정말 좋아해요! 그래서 풋살도 정기적으로 하고 있어요.</p>
         </article>
         <article class="hobby" data-reveal>
           <video src="assets/run.mp4" poster="assets/run_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="밤에 러닝하며 찍은 짧은 영상"></video>
           <h3>러닝</h3>
-          <p>뛰고 나면 잡생각이 사라지고 스트레스가 풀립니다.</p>
+          <p>머리에 잡생각이 많을 땐 잠깐 쉬면서 뛰는 시간을 가져요 🏃</p>
         </article>
         <article class="hobby" data-reveal>
           <video src="assets/baseball.mp4" poster="assets/baseball_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="야구장에서 찍은 짧은 영상"></video>
           <h3>야구 시청</h3>
-          <p>야구팬이라 직관도 자주 갑니다.</p>
+          <p>한국인답게 야구도 정말 좋아해요! 야구장 직관도 종종 가요.</p>
         </article>
       </div>
     </section>
