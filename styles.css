@@ -123,7 +123,7 @@ summary::after {
 details[open] > summary::after { content: "−" / ""; }
 .timeline summary::after { font-size: .9rem; }
 .timeline summary { width: fit-content; margin-top: .55rem; padding: .18rem 1.4rem .18rem 0; color: var(--link); font-weight: 650; }
-.timeline details p { margin-top: .35rem; }
+.timeline details p, .timeline details figure { margin-top: .35rem; }
 
 .project > summary {
   display: grid;
